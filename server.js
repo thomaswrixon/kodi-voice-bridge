@@ -1,4 +1,6 @@
 require("dotenv").config();
+// Reroutes Kodi-app entity calls through the shared-secret backend function (see kodi-voice-gateway.js).
+require("./kodi-voice-gateway");
 const express = require("express");
 const { createServer } = require("http");
 const { WebSocketServer, WebSocket } = require("ws");
@@ -19,8 +21,9 @@ const TWILIO_AUTH_TOKEN = process.env.TWILIO_AUTH_TOKEN;
 const TWILIO_PHONE_NUMBER = process.env.TWILIO_PHONE_NUMBER;
 const BASE44_API_KEY = process.env.BASE44_API_KEY || "";
 const BASE44_APP_ID = process.env.BASE44_APP_ID || "69c1bcc966e03d26bd89d178";
-const LCM_LOOKUP_URL = process.env.LCM_LOOKUP_URL || "";
-const LCM_LOOKUP_SECRET = process.env.LCM_LOOKUP_SECRET || "";
+const LCM_LOOKUP_URL = String(process.env.LCM_LOOKUP_URL || "").trim();
+// Must equal the LCM App secret LCM_SHARED_SECRET (sent as X-Kodi-Shared-Secret to lcmApi).
+const LCM_LOOKUP_SECRET = String(process.env.LCM_LOOKUP_SECRET || "").trim();
 const BASE44_ENTITIES_BASE = "https://base44.app/api/apps/" + BASE44_APP_ID + "/entities";
 const BASE44_API_BASE = BASE44_ENTITIES_BASE + "/CallLog";
 const BASE_URL = process.env.BASE_URL || "https://your-app.railway.app";
